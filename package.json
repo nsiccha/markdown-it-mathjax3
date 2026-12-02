@@ -26,7 +26,7 @@
   "dependencies": {
     "@se-oss/deasync": "^1.0.1",
     "juice": "^12.2.7",
-    "mathxyjax3": "git+https://github.com/nsiccha/mathxyjax3.git#b54048aa9b7bd0ae4e7c42b473fc5742fb335dad"
+    "mathxyjax3": "git+https://github.com/nsiccha/mathxyjax3.git#bfd777ed7c6b4a9ec69029e28c75702eab109f5b"
   },
   "devDependencies": {
     "@types/markdown-it": "^14.1.2",
@@ -35,12 +35,6 @@
     "prettier": "^3.6.2",
     "tsdown": "^0.15.5",
     "typescript": "^5.9.2"
-  },
-  "scripts": {
-    "prepublish": "npm run build",
-    "build": "tsdown",
-    "format": "prettier --write 'src/**/*.{ts,cts,mts,d.ts}' tsdown.config.ts *.json",
-    "test": "node --test"
   },
   "files": [
     "LICENSE",
