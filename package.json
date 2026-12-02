@@ -26,7 +26,7 @@
   "dependencies": {
     "@se-oss/deasync": "^1.0.1",
     "juice": "^12.2.7",
-    "mathxyjax3": "git+https://github.com/nsiccha/mathxyjax3.git#bfd777ed7c6b4a9ec69029e28c75702eab109f5b"
+    "mathxyjax3": "github:nsiccha/mathxyjax3#859b7b214f9838d3a7a318a805acf75bc4845503"
   },
   "devDependencies": {
     "@types/markdown-it": "^14.1.2",
