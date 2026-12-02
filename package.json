@@ -1,6 +1,6 @@
 {
   "name": "markdown-it-mathjax3",
-  "version": "5.2.0",
+  "version": "5.2.1",
   "description": "Fast math support for markdown-it with MathJax",
   "type": "module",
   "imports": {
@@ -25,7 +25,8 @@
   "license": "MIT",
   "dependencies": {
     "@se-oss/deasync": "^1.0.1",
-    "mathxyjax3": "^0.8.3"
+    "juice": "^12.2.7",
+    "mathxyjax3": "git+https://github.com/nsiccha/mathxyjax3.git#b54048aa9b7bd0ae4e7c42b473fc5742fb335dad"
   },
   "devDependencies": {
     "@types/markdown-it": "^14.1.2",
@@ -38,7 +39,8 @@
   "scripts": {
     "prepublish": "npm run build",
     "build": "tsdown",
-    "format": "prettier --write 'src/**/*.{ts,cts,mts,d.ts}' tsdown.config.ts *.json"
+    "format": "prettier --write 'src/**/*.{ts,cts,mts,d.ts}' tsdown.config.ts *.json",
+    "test": "node --test"
   },
   "files": [
     "LICENSE",

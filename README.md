@@ -39,6 +39,21 @@ md.use(mathjax3);
 const result = md.render('$\\sqrt{3x-1}+(1+x)^2$');
 ```
 
+## Configuration
+
+Pass MathJax `tex` and `svg` options as the second argument to `use`:
+
+```javascript
+md.use(mathjax3, {
+  tex: { macros: { RR: '\\mathbb{R}' } },
+  svg: { scale: 1.2 }
+});
+```
+
+Configuration and TeX definitions are isolated between MarkdownIt instances.
+The generated HTML includes inline SVG styles and accessible MathML; it does
+not insert stylesheet elements into the rendered Markdown.
+
 ## Features
 
 - **Fast rendering**: Uses optimized SVG output for quick math rendering

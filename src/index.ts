@@ -8,11 +8,13 @@ for rendering output.
 */
 import type MarkdownIt = require("markdown-it");
 import * as mathjax from "#mathjax";
+import juice from "juice";
 
 type Token = MarkdownIt.Token;
 type StateInline = MarkdownIt.StateInline;
 type StateBlock = MarkdownIt.StateBlock;
-type PluginSimple = MarkdownIt.PluginSimple;
+type MathjaxOptions = mathjax.MathJaxOptions;
+type MathjaxPluginFn = MarkdownIt.PluginWithOptions<MathjaxOptions>;
 
 // Test if potential opening or closing delimieter
 // Assumes that there is a "$" at state.src[pos]
@@ -182,19 +184,26 @@ function math_block(
   return true;
 }
 
-type MathjaxPlugin = PluginSimple & { default: PluginSimple };
+type MathjaxPlugin = MathjaxPluginFn & { default: MathjaxPluginFn };
 
-const plugin: MathjaxPlugin = (md) => {
+const plugin: MathjaxPlugin = (md, options = {}) => {
+  const render = mathjax.createTex2Svg(options);
+  const renderMath = (content: string, display: boolean) => {
+    const { html, css } = render(content, { display });
+    // Inline the stylesheet without inserting side-effect tags into Vue's
+    // templates. XML mode preserves SVG attributes such as viewBox.
+    return juice.inlineContent(html, css, { xmlMode: true });
+  };
   // set MathJax as the renderer for markdown-it-simplemath
   md.inline.ruler.after("escape", "math_inline", math_inline);
   md.block.ruler.after("blockquote", "math_block", math_block, {
     alt: ["paragraph", "reference", "blockquote", "list"],
   });
   md.renderer.rules.math_inline = function (tokens: Token[], idx: number) {
-    return mathjax.tex2svgHtml(tokens[idx].content, { display: false });
+    return renderMath(tokens[idx].content, false);
   };
   md.renderer.rules.math_block = function (tokens: Token[], idx: number) {
-    return mathjax.tex2svgHtml(tokens[idx].content, { display: true });
+    return renderMath(tokens[idx].content, true);
   };
 };
 
